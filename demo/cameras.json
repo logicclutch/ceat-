@@ -1,0 +1,211 @@
+[
+  {
+    "name": "fire_1",
+    "area": "Mixing",
+    "source": "/Users/ibm/Desktop/Ceat/Screen Recording 2026-12-24 at 12.46.11\u202fPM.mov",
+    "checks": [
+      "fire",
+      "ppe",
+      "forklift",
+      "exit"
+    ]
+  },
+  {
+    "name": "Loading docks",
+    "area": "Rubber store",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/loading_docks_amazon.webm",
+    "checks": [
+      "ppe",
+      "forklift"
+    ]
+  },
+  {
+    "name": "Dock door",
+    "area": "Warehouse",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/forklift_ppe_warehouse_hhs.webm",
+    "checks": [
+      "forklift",
+      "exit"
+    ]
+  },
+  {
+    "name": "Forklift operator",
+    "area": "Rubber store",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/forklift_loading_operator.mp4",
+    "checks": [
+      "ppe",
+      "forklift"
+    ]
+  },
+  {
+    "name": "Forklift cab 1",
+    "area": "Warehouse",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/forklift_driver_warehouse.mp4",
+    "checks": [
+      "forklift"
+    ]
+  },
+  {
+    "name": "Forklift cab 2",
+    "area": "Warehouse",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/forklift_through_warehouse.mp4",
+    "checks": [
+      "forklift"
+    ]
+  },
+  {
+    "name": "Site helmets",
+    "area": "Mixing",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/ppe_workers_helmets.mp4",
+    "checks": [
+      "ppe"
+    ]
+  },
+  {
+    "name": "Bricklayers",
+    "area": "Mixing",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/ppe_two_construction_workers.mp4",
+    "checks": [
+      "ppe"
+    ]
+  },
+  {
+    "name": "Store worker",
+    "area": "Rubber store",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/floor_man_walking_warehouse.mp4",
+    "checks": [
+      "ppe"
+    ]
+  },
+  {
+    "name": "Panel corridor",
+    "area": "Curing",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/exit_workers_hallway.mp4",
+    "checks": [
+      "ppe",
+      "exit"
+    ]
+  },
+  {
+    "name": "Machine corridor",
+    "area": "Curing",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/nogo_machine_corridor.mp4",
+    "checks": [
+      "ppe",
+      "exit"
+    ]
+  },
+  {
+    "name": "Lab overhead",
+    "area": "Curing",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/nogo_staff_in_factory.mp4",
+    "checks": [
+      "ppe"
+    ]
+  },
+  {
+    "name": "Exit corridor",
+    "area": "Warehouse",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/exit_industrial_corridor.mp4",
+    "checks": [
+      "exit"
+    ]
+  },
+  {
+    "name": "Test lot near-miss",
+    "area": "Warehouse",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/osha_test_lot_near_miss.mp4",
+    "checks": [
+      "forklift"
+    ]
+  },
+  {
+    "name": "Warehouse aisle",
+    "area": "Warehouse",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/osha_warehouse_aisle.mp4",
+    "checks": [
+      "forklift"
+    ]
+  },
+  {
+    "name": "Warehouse floor",
+    "area": "Warehouse",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/osha_warehouse_floor.mp4",
+    "checks": [
+      "forklift"
+    ]
+  },
+  {
+    "name": "Store room smoke",
+    "area": "Rubber store",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/smoke_indoor_house_fire.mp4",
+    "checks": [
+      "fire"
+    ]
+  },
+  {
+    "name": "Smouldering pile",
+    "area": "Rubber store",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/smoke_smouldering_fire.webm",
+    "checks": [
+      "fire"
+    ]
+  },
+  {
+    "name": "Roof smoke",
+    "area": "Curing",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/smoke_rising_from_building.mp4",
+    "checks": [
+      "fire"
+    ]
+  },
+  {
+    "name": "Store fire",
+    "area": "Rubber store",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/fire_building_burning.mp4",
+    "checks": [
+      "fire"
+    ]
+  },
+  {
+    "name": "Yard smoke far",
+    "area": "Warehouse",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/smoke_building_fire_budapest.webm",
+    "checks": [
+      "fire"
+    ]
+  },
+  {
+    "name": "Plant smoke plume",
+    "area": "Mixing",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/smoke_oil_refinery_fire.webm",
+    "checks": [
+      "fire"
+    ]
+  },
+  {
+    "name": "TEST exit (edited)",
+    "area": "Warehouse",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/TEST_exit_blocked_edited.mp4",
+    "checks": [
+      "exit"
+    ]
+  },
+  {
+    "name": "Test lot walkway",
+    "area": "Warehouse",
+    "source": "/Users/ibm/Desktop/Ceat/videos/demo/osha_test_lot_walkway.mp4",
+    "checks": [
+      "ppe",
+      "forklift"
+    ]
+  },
+  {
+    "name": "lab",
+    "area": "Curing",
+    "source": "/Users/ibm/Desktop/Ceat/Screen Recording 2026-12-28 at 3.13.32\u202fPM.mov",
+    "checks": [
+      "fire"
+    ]
+  }
+]

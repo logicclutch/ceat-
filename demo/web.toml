@@ -1,0 +1,34 @@
+# Demo settings: the same as config/, but for the demo cameras in demo/cameras.json.
+# Run from the project folder. See demo/README.md.
+
+# Settings for the web page. Run it from the Ceat folder:
+#     python3 -m safety.web demo/web.toml
+
+[login]
+# Who may sign in. Made on the first visit. Passwords are saved scrambled.
+users = "demo/users.json"
+
+# The settings file of each check. The page shows their cameras and alerts,
+# and edits Check 2's restricted areas, Check 3's floor maps, and Check 4's exit
+# zones and clear photos.
+# Every check must save alerts to the same events folder.
+[checks]
+fire = "demo/fire.toml"
+ppe = "demo/ppe.toml"
+forklift = "demo/forklift.toml"
+exit = "demo/exit.toml"
+
+# Check 5: the shift timetable, for counting events by shift. Each shift runs
+# until the next one starts. A night shift past midnight counts for the day it
+# started. Times are "HH:MM", 24-hour.
+[[shifts]]
+name = "A"
+start = "06:00"
+
+[[shifts]]
+name = "B"
+start = "14:00"
+
+[[shifts]]
+name = "C"
+start = "22:00"

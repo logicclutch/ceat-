@@ -1,0 +1,43 @@
+# Demo settings: the same as config/, but for the demo cameras in demo/cameras.json.
+# Run from the project folder. See demo/README.md.
+
+# Settings for Check 3: forklift near-misses. The web page reads this file too.
+# Paths are relative to the Ceat folder, so run the programs from there.
+
+[model]
+# A YOLOv8 model that finds forklifts and people, from Hugging Face
+# (MTerryJack/Element-Detect-Forklift, trained on a Roboflow forklift dataset).
+# Its file says AGPL-3.0, Ultralytics' licence. The labels are in the model's own order.
+path = "models/people_forklifts.onnx"
+kind = "yolov8"
+labels = ["forklift", "person"]
+min_score = 0.4
+
+[rules]
+checks_per_second = 8        # a forklift at 10 km/h moves about 35 cm between checks
+near_metres = 2.0            # a moving forklift closer than this to a person is a near-miss
+look_ahead_seconds = 1.5     # also a near-miss if they will be that close within this time
+forklift_moving_speed = 0.5  # metres a second. Slower than this, the forklift counts as stopped.
+speed_seconds = 1.0          # speed is the move over the last second, to smooth jumpy boxes
+window = 3                   # alert when seen in 2 of the last 3 checks
+needed_hits = 2
+track_max_move = 0.6         # how far something can move between checks, in its own heights
+track_forget_after = 16      # checks. Forget something after 2 seconds out of sight.
+# Your biggest forklift, measured with a tape. Too big gives extra alerts, too small misses people.
+forklift_length = 3.5        # metres, back bumper to fork tips
+forklift_width = 1.2         # metres, side to side
+
+[floor_maps]
+path = "demo/floor_maps.json"   # the web page writes this file. Mark floor maps there.
+
+[events]
+folder = "demo/events"            # the same folder as Checks 1 and 2, so the page shows them all
+
+# The cameras are in one list that every check shares. Add, change and
+# remove them on the Cameras page of the web page. A running check sees a
+# change within a few seconds.
+[cameras]
+path = "demo/cameras.json"
+# true: a video file plays at its real speed and starts again at its end,
+# like a live camera that never stops. false: it is checked once, as fast as it can.
+loop_videos = true

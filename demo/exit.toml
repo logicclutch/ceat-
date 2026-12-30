@@ -1,0 +1,41 @@
+# Demo settings: the same as config/, but for the demo cameras in demo/cameras.json.
+# Run from the project folder. See demo/README.md.
+
+# Settings for Check 4: blocked fire exits, hydrants and emergency routes.
+# The web page reads this file too.
+# Paths are relative to the Ceat folder, so run the programs from there.
+
+[people_model]
+# Only used to find people, so someone walking past is not a blocked exit.
+path = "models/people_forklifts.onnx"   # the same model as Check 3
+kind = "yolov8"
+labels = ["forklift", "person"]
+min_score = 0.4
+
+[rules]
+seconds_between_checks = 2   # demo only, so a 30-second test clip can alert
+picture_width = 640       # pictures are shrunk to this width first. Faster, and less noise.
+changed_below = 0.5       # SSIM score. A spot below this has changed since the clear photo.
+blocked_part = 0.3        # a zone counts as blocked when 30% of it changed
+min_visible = 0.5         # skip a zone when people hide more than half of it
+whole_view_limit = 0.6    # if 60% of the view changed, the lights went off or the camera moved
+window = 6   # demo only, so a 30-second test clip can alert. Real: 54 of 60 checks
+needed_hits = 5   # demo only, so a 30-second test clip can alert
+
+[exit_zones]
+path = "demo/exit_zones.json"   # the web page writes this file. Draw exit zones there.
+
+[clear_photos]
+folder = "demo/clear_photos"    # the web page saves one photo per camera here
+
+[events]
+folder = "demo/events"                 # the same folder as Checks 1 to 3, so the page shows them all
+
+# The cameras are in one list that every check shares. Add, change and
+# remove them on the Cameras page of the web page. A running check sees a
+# change within a few seconds.
+[cameras]
+path = "demo/cameras.json"
+# true: a video file plays at its real speed and starts again at its end,
+# like a live camera that never stops. false: it is checked once, as fast as it can.
+loop_videos = true

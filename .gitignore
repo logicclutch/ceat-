@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+training/.venv/
+
+# Other people's projects, cloned by hand (see README)
+training/YOLOX/
+training/yolov5/
+
+# Made while the demo runs
+demo/events/
+demo/logs/
+logs/
+data/
+*.pid
+*.part.mp4
+
+# Sign-ins: made on the first visit, holds scrambled passwords
+users.json
+
+# Mac and tools
+.DS_Store
+.claude/

@@ -1,0 +1,36 @@
+# Demo settings: the same as config/, but for the demo cameras in demo/cameras.json.
+# Run from the project folder. See demo/README.md.
+
+# Settings for Check 1: smoke and fire.
+# Paths are relative to the Ceat folder, so run the program from there.
+
+[model]
+path = "models/fire_smoke.onnx"
+# A ready-trained YOLOv5 small model from github.com/pedbrgs/Fire-Detection
+# (the same authors made D-Fire, a public set of fire and smoke pictures).
+# Turned into ONNX with YOLOv5's own export.py, at 640 x 640. See README.
+kind = "yolov5"           # "yolox" or "yolov5". Left out means "yolox".
+# The model's own label order. Do not change it, or fire is read as smoke.
+# It has no steam label, so steam may look like smoke. When a model trained
+# on plant clips adds "steam", list it here too. Steam never raises an alert.
+labels = ["smoke", "fire"]
+min_score = 0.5           # ignore guesses below this (0 to 1)
+
+[rules]
+checks_per_second = 2     # smoke builds up over seconds, so 2 is enough
+window = 5                # how many recent checks we remember
+needed_hits = 4           # how many of them must see fire or smoke
+smoke_min_growth = 0.8    # smoke may not shrink below 80% of its first size. 0 turns this off.
+cooldown_minutes = 5      # no repeat alert for the same camera and label
+
+[events]
+folder = "demo/events"         # photos and events.db go here
+
+# The cameras are in one list that every check shares. Add, change and
+# remove them on the Cameras page of the web page. A running check sees a
+# change within a few seconds.
+[cameras]
+path = "demo/cameras.json"
+# true: a video file plays at its real speed and starts again at its end,
+# like a live camera that never stops. false: it is checked once, as fast as it can.
+loop_videos = true

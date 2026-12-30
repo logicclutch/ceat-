@@ -1,0 +1,47 @@
+# Demo settings: the same as config/, but for the demo cameras in demo/cameras.json.
+# Run from the project folder. See demo/README.md.
+
+# Settings for Check 2: PPE and restricted areas. The web page reads this file too.
+# Paths are relative to the Ceat folder, so run the programs from there.
+
+# One model finds the people and their PPE in one pass. It is the LogicEye
+# team's YOLOv8 model (ppe_eval/models/best.onnx), saved at a fixed 640 x 640.
+# Keep the labels in the model's own order; the check stops at the start if not.
+[model]
+path = "models/ppe.onnx"
+kind = "yolov8"
+labels = ["person", "head", "helmet", "safety-vest"]
+min_score = 0.4
+
+[rules]
+checks_per_second = 3
+min_person_height = 120   # pixels. Smaller people are too far away to check PPE.
+zone_window = 3           # restricted area: alert when seen in 2 of the last 3 checks (1 second)
+zone_needed_hits = 2
+ppe_window = 10           # PPE: alert when missing in 8 of the last 10 checks (3 seconds)
+ppe_needed_hits = 8
+track_max_move = 0.6      # how far a person can move between checks, in body heights
+track_forget_after = 6    # checks. Forget someone after 2 seconds out of sight.
+
+[zones]
+path = "demo/zones.json"   # the web page writes this file. Draw zones there.
+
+[events]
+folder = "demo/events"            # the same folder as Checks 1 and 3, so the page shows them all
+
+# The PPE each area needs. Every camera's area must be listed here.
+# The model can find: helmet, vest. It cannot see gloves or shoes.
+[areas]
+Mixing = ["helmet", "vest"]
+Curing = ["helmet", "vest"]
+"Rubber store" = ["helmet", "vest"]
+Warehouse = []      # no PPE rule set yet. Its restricted areas are still checked.
+
+# The cameras are in one list that every check shares. Add, change and
+# remove them on the Cameras page of the web page. A running check sees a
+# change within a few seconds.
+[cameras]
+path = "demo/cameras.json"
+# true: a video file plays at its real speed and starts again at its end,
+# like a live camera that never stops. false: it is checked once, as fast as it can.
+loop_videos = true
